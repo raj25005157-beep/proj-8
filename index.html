@@ -1,0 +1,103 @@
+<html >
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LensCraft — Photography Portfolio</title>
+  <style>
+    :root {--accent:#e63946;--bg:#fafafa;--text:#222;--muted:#666;--card:#fff;}
+    *{box-sizing:border-box;}
+    body{margin:0;font-family:'Poppins',Arial,sans-serif;background:var(--bg);color:var(--text);}
+    header{background:var(--accent);color:#fff;padding:24px 20px;text-align:center;}
+    header h1{margin:0;font-size:28px;}
+    header nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:600;}
+
+    .container{max-width:1080px;margin:0 auto;padding:20px;}
+
+    .hero{text-align:center;margin:40px 0;}
+    .hero h2{font-size:32px;margin-bottom:10px;}
+    .hero p{color:var(--muted);max-width:600px;margin:0 auto;}
+
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:30px;}
+    .card{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,0.06);}
+    .card img{width:100%;height:100%;object-fit:cover;transition:transform 0.3s;}
+    .card:hover img{transform:scale(1.05);}
+    .overlay{position:absolute;bottom:0;left:0;width:100%;background:rgba(0,0,0,0.6);color:#fff;padding:8px;text-align:center;}
+
+    .booking{margin-top:40px;}
+    .booking h3{text-align:center;}
+    form{max-width:500px;margin:20px auto;background:var(--card);padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.05);}
+    label{display:block;margin-top:10px;color:var(--muted);}
+    input,select,textarea{width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid #ccc;}
+    button{margin-top:12px;background:var(--accent);color:#fff;padding:10px 14px;border:none;border-radius:8px;font-weight:600;cursor:pointer;}
+    button:hover{background:#c92d3b;}
+
+    footer{text-align:center;color:var(--muted);padding:20px;margin-top:40px;border-top:1px solid #ddd;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>LensCraft Photography</h1>
+    <nav>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#booking">Book a Session</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Capturing Moments, Creating Memories</h2>
+    <p>Welcome to my world of photography where every frame tells a story. Explore different categories and book your personalized session today.</p>
+  </section>
+  <main class="container">
+    <section id="portfolio">
+      <h2>Photography Categories</h2>
+      <div class="gallery">
+        <div class="card"><img src="mi.jpeg" alt="Wedding"><div class="overlay">Weddings</div></div>
+        <div class="card"><img src="nature.jpg" alt="Nature"><div class="overlay">Nature</div></div>
+        <div class="card"><img src="portrait.jpeg" alt="Portraits"><div class="overlay">Portraits</div></div>
+        <div class="card"><img src="travel.jpg" alt="Travel"><div class="overlay">Travel</div></div>
+        <div class="card"><img src="mi.jpg" alt="Food"><div class="overlay">Food</div></div>
+        <div class="card"><img src="eve.jpg" alt="Events"><div class="overlay">Events</div></div>
+      </div>
+    </section>
+  <section id="booking" class="booking">
+      <h3>Book a Photography Session</h3>
+      <form id="bookForm">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required>
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+        <label for="category">Photography Type</label>
+        <select id="category">
+          <option>Wedding</option>
+          <option>Nature</option>
+          <option>Portrait</option>
+          <option>Travel</option>
+          <option>Food</option>
+          <option>Event</option>
+        </select>
+        <label for="date">Preferred Date</label>
+        <input type="date" id="date">
+        <label for="message">Additional Details</label>
+        <textarea id="message" rows="4"></textarea>
+        <button type="submit">Submit Booking</button>
+        <div id="formMsg" style="margin-top:10px;color:green"></div>
+      </form>
+    </section>
+    <section id="contact">
+      <h3>Contact</h3>
+      <p>Email: hello@lenscraft.com</p>
+      <p>Follow on Instagram • Facebook • LinkedIn</p>
+    </section>
+  </main>
+  <script>
+    document.getElementById('bookForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const msg = document.getElementById('formMsg');
+      msg.textContent = 'Thank you! Your booking request has been received.';
+      e.target.reset();
+      setTimeout(()=>msg.textContent='',5000);
+    });
+  </script>
+</body>
+</html>
